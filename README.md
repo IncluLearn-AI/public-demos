@@ -2,7 +2,7 @@
 
 Öffentliches statisches Demonstrations- und Evaluationsportal. Kein Experimentierlabor, keine Produktionsplattform. [Epic #1](https://github.com/IncluLearn-AI/public-demos/issues/1).
 
-**Portaladresse:** https://inclulearn-ai.github.io/public-demos/ (Pages aktiviert; [erstes Deployment erfolgreich](https://github.com/IncluLearn-AI/public-demos/actions/runs/49543426929); unangemeldeter Live-Test offen).
+**Portaladresse:** https://inclulearn-ai.github.io/public-demos/ (Pages aktiviert; [erstes Deployment erfolgreich](https://github.com/IncluLearn-AI/public-demos/actions/runs/49543426929); bisherige Darstellung vom Human Maintainer grundsätzlich bestätigt; unangemeldeter und AT-Test nicht ausdrücklich bestätigt).
 
 ## Einmaliges Setup
 
@@ -24,4 +24,4 @@ CI prüft alle HTML-Dateien bei 320/1280 CSS px, interne Links/Fragmente und Res
 
 ## Status
 
-KI-assistierter Aufbau; [Independent Review des initialen Portals](https://github.com/IncluLearn-AI/public-demos/pull/6#issuecomment-7731781325) APPROVE WITH FOLLOW-UPS, PR #6 gemergt. CI-Follow-up #7; Pages aktiviert, erstes Deployment erfolgreich, öffentlicher Live-Test und menschliche Abnahme offen. Baum-Demo v1 auf main. SQL-Fassungen v1/v2 zur öffentlichen Weitergabe freigegeben (Issue #3) und zur Veröffentlichung vorbereitet; siehe [Publikationsnachweis](publication-record.md).
+KI-assistierter Aufbau; initiales Portal (#6) und CI-Follow-up (#8) reviewt und gemergt. Baum und SQL v1/v2 auf main und [Deployment erfolgreich](https://github.com/IncluLearn-AI/public-demos/actions/runs/49550196556). Ergänzung EXP-002 und EXP-003 in Issue #10; siehe [Publikationsnachweis](publication-record.md). Öffentlicher Test der neuen Seiten und menschliche Abnahme offen.

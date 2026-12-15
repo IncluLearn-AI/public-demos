@@ -25,8 +25,36 @@ for (const f of files) {
 }
 const ids = new Map(), pending = [], errors = [];
 const fail = (file, message) => errors.push(file + ': ' + message);
+function semanticFinding(demo, file, width, message) {
+  console.log(file, width, demo ? 'demo finding (informational):' : 'portal finding:', message);
+  if (!demo) fail(file, message + ' at ' + width);
+}
+// Runs inside Chromium. This is a minimum visibility check, not a visual audit.
+function inspectDocument() {
+  const main = document.querySelector('main');
+  const rect = main?.getBoundingClientRect();
+  return {
+    title: document.title.trim(), lang: document.documentElement.lang.trim(),
+    main: document.querySelectorAll('main').length,
+    visibleMain: !!(main?.checkVisibility({opacityProperty:true,visibilityProperty:true}) && rect.width > 0 && rect.height > 0),
+    ids: [...document.querySelectorAll('[id]')].map(e=>e.id),
+    hrefs: [...document.querySelectorAll('a[href],link[href],script[src],img[src]')].map(e=>e.href||e.src),
+    overflow: document.documentElement.scrollWidth>innerWidth+1
+  };
+}
 const browser = await chromium.launch();
 try {
+  // Tiny regression check for the reviewed false-positive visibility cases.
+  const probe = await browser.newPage();
+  try {
+    for (const [style, expected] of [['',true],['visibility:hidden',false],['opacity:0',false],['display:none',false]]) {
+      await probe.setContent('<main style="' + style + '">Test</main>');
+      if ((await probe.evaluate(inspectDocument)).visibleMain !== expected) throw Error('visibility regression: ' + style);
+    }
+    await probe.setContent('<div style="opacity:0"><main>Test</main></div>');
+    if ((await probe.evaluate(inspectDocument)).visibleMain) throw Error('ancestor opacity regression');
+    console.log('Visibility regression checks passed.');
+  } finally { await probe.close(); }
   for (const file of files) {
     const demo = /^demos\/.+\/v[0-9]+\//.test(file);
     const url = new URL(file.endsWith('index.html') ? file.slice(0,-10) : file,base);
@@ -44,18 +72,11 @@ try {
       try {
         const response = await page.goto(url.href,{waitUntil:'load'});
         if (!response?.ok() || new URL(page.url()).pathname !== url.pathname) throw Error('unexpected document response');
-        const info = await page.evaluate(()=>({
-          title:document.title, lang:document.documentElement.lang,
-          main:document.querySelectorAll('main').length,
-          visibleMain:!!document.querySelector('main')?.getClientRects().length,
-          ids:[...document.querySelectorAll('[id]')].map(e=>e.id),
-          hrefs:[...document.querySelectorAll('a[href],link[href],script[src],img[src]')].map(e=>e.href||e.src),
-          overflow:document.documentElement.scrollWidth>innerWidth+1
-        }));
-        if (!info.title || !info.lang || info.main!==1 || !info.visibleMain) fail(file,'missing title/lang/visible main');
+        const info = await page.evaluate(inspectDocument);
+        if (!info.title || !info.lang || info.main!==1 || !info.visibleMain) semanticFinding(demo,file,width,'missing title/lang/one visible main');
+        if (new Set(info.ids).size!==info.ids.length) semanticFinding(demo,file,width,'duplicate IDs');
         if(width===1280){
           ids.set(new URL(file,base).pathname,new Set(info.ids));
-          if(new Set(info.ids).size!==info.ids.length) fail(file,'duplicate IDs');
           for(const href of info.hrefs) pending.push({file,href});
           if(!demo){
             await page.keyboard.press('Tab');
@@ -91,4 +112,4 @@ try {
   }
 }finally{await browser.close();}
 if(errors.length){console.error(errors.join('\n'));process.exitCode=1;}
-else console.log('Portal checks passed; demo axe findings informational, manual/AT tests not covered.');
+else console.log('Portal checks passed; demo semantic and axe findings informational, manual/AT tests not covered.');

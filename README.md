@@ -2,11 +2,11 @@
 
 Öffentliches statisches Demonstrations- und Evaluationsportal. Kein Experimentierlabor, keine Produktionsplattform. [Epic #1](https://github.com/IncluLearn-AI/public-demos/issues/1).
 
-**Geplante Adresse:** https://inclulearn-ai.github.io/public-demos/ (erst nach Pages-Aktivierung und erfolgreichem Deployment verfügbar).
+**Portaladresse:** https://inclulearn-ai.github.io/public-demos/ (Pages aktiviert; [erstes Deployment erfolgreich](https://github.com/IncluLearn-AI/public-demos/actions/runs/49543426929); unangemeldeter Live-Test offen).
 
 ## Einmaliges Setup
 
-Nach Review und Merge: [Settings → Pages](https://github.com/IncluLearn-AI/public-demos/settings/pages), Source **Deploy from a branch**, Branch **main**, Ordner **/docs**, Enforce HTTPS. Keine eigene Domain, keine Secrets, kein eigener Deployment-Workflow. `docs/.nojekyll` deaktiviert Jekyll. Nach Deployment Startseite, Demo-URLs und 404 ohne Login testen, auch mit Tastatur/Screenreader. Erst dann Links in Discussions teilen.
+Eingerichtet durch den Human Maintainer: [Settings → Pages](https://github.com/IncluLearn-AI/public-demos/settings/pages), Source **Deploy from a branch**, Branch **main**, Ordner **/docs**, Enforce HTTPS. Keine eigene Domain, keine Secrets, kein eigener Deployment-Workflow. `docs/.nojekyll` deaktiviert Jekyll. Nach Deployment Startseite, Demo-URLs und 404 ohne Login testen, auch mit Tastatur/Screenreader. Erst dann Links in Discussions teilen.
 
 ## Veröffentlichung
 
@@ -24,4 +24,4 @@ CI prüft alle HTML-Dateien bei 320/1280 CSS px, interne Links/Fragmente und Res
 
 ## Status
 
-KI-assistierter Aufbau; [Independent Review des initialen Portals](https://github.com/IncluLearn-AI/public-demos/pull/6#issuecomment-7731781325) APPROVE WITH FOLLOW-UPS, PR #6 gemergt. CI-Follow-up #7; Pages-Aktivierung und menschliche Abnahme offen. Erste synthetische Demo auf main; SQL-Fassungen erst bei geklärter öffentlicher Weitergabe (Issue #3).
+KI-assistierter Aufbau; [Independent Review des initialen Portals](https://github.com/IncluLearn-AI/public-demos/pull/6#issuecomment-7731781325) APPROVE WITH FOLLOW-UPS, PR #6 gemergt. CI-Follow-up #7; Pages aktiviert, erstes Deployment erfolgreich, öffentlicher Live-Test und menschliche Abnahme offen. Baum-Demo v1 auf main. SQL-Fassungen v1/v2 zur öffentlichen Weitergabe freigegeben (Issue #3) und zur Veröffentlichung vorbereitet; siehe [Publikationsnachweis](publication-record.md).

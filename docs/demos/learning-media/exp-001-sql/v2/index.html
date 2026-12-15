@@ -1,0 +1,243 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Structured Query Language – INF1006, zugängliche Arbeitsfassung</title>
+<style>
+*{box-sizing:border-box}body{margin:0 auto;max-width:76rem;padding:1.25rem;font:1.125rem/1.65 system-ui,sans-serif;background:#fff;color:#152a36}a{color:#094d89;text-decoration:underline;text-underline-offset:.16em}a:focus-visible,[tabindex]:focus-visible{outline:3px solid #963b00;outline-offset:3px}h1,h2,h3{line-height:1.3;overflow-wrap:anywhere}h2{border-bottom:1px solid #72818b;padding-bottom:.35rem}section{margin-block:2.5rem}nav{background:#edf3f7;padding:1rem}nav ol{padding-inline-start:2rem}nav li{margin-block:.3rem}.note{border-left:4px solid #8a5700;padding:.6rem 1rem;background:#fff8e5}.source{font-size:.9em;color:#364f5d}.slide-nav{font-size:.9em}pre{padding:.8rem;background:#edf3f7;border:1px solid #657783;white-space:pre-wrap;overflow-wrap:anywhere;tab-size:4}code{font-family:ui-monospace,Consolas,monospace;font-size:.95em;overflow-wrap:anywhere}table{width:100%;border-collapse:collapse;table-layout:auto;margin-block:1rem;font-size:1em}caption{text-align:left;font-weight:bold;margin-block:.5rem}th,td{text-align:left;vertical-align:top;border:1px solid #657783;padding:.4rem;overflow-wrap:anywhere}thead th{background:#e2edf3}tbody th{font-weight:600}dt{font-weight:bold;margin-top:.7rem}dd{margin-inline-start:1.5rem}footer{border-top:1px solid #657783;margin-top:3rem;padding-top:1rem}@media(max-width:480px){body{padding:.65rem}th,td{padding:.2rem;font-size:.9em}}
+</style>
+</head>
+<body>
+<a href="#inhalt">Zum Hauptinhalt springen</a>
+<header><h1><span lang="en">Structured Query Language</span> (SQL)</h1><p>INF1006 Praktische Informatik 2 · Prof. Dr. Weigel · THM</p><p class="note"><strong>Nach KI-Review überarbeitete experimentelle Arbeitsfassung – KI-assistiert, menschliche Freigabe offen.</strong> Inhalt aus 13-SQL.pdf. Foliennummern entsprechen den 19 Originalseiten. Wiederkehrende Logos und Fußzeilen sind nicht wiederholt. Grafische Fachinformationen sind als Text oder Tabellen zugänglich gemacht; fachliche Auffälligkeiten sind separat aufgeführt. Keine bestätigte Barrierefreiheit oder fachliche Freigabe. Rohoutput des ersten Laufs separat erhalten; diese Fassung enthält gezielte Reviewer-Korrekturen vom 15.12.2026.</p></header>
+<nav id="toc" aria-label="Inhaltsverzeichnis"><h2>Inhaltsverzeichnis</h2><ol><li><a href="#folie-1">Folie 1: Structured Query Language</a></li>
+<li><a href="#folie-2">Folie 2: Wie sprechen wir mit einer relationalen Datenbank?</a></li>
+<li><a href="#folie-3">Folie 3: SQL – Übersicht: Datendefinition</a></li>
+<li><a href="#folie-4">Folie 4: Erstellen einer neuen Tabelle</a></li>
+<li><a href="#folie-5">Folie 5: Standardtypen</a></li>
+<li><a href="#folie-6">Folie 6: Einschränken eines Wertebereichs</a></li>
+<li><a href="#folie-7">Folie 7: Ändern und Löschen von Tabellen</a></li>
+<li><a href="#folie-8">Folie 8: SQL – Übersicht: Datenabfrage und -manipulation</a></li>
+<li><a href="#folie-9">Folie 9: Read: Datensätze auslesen und filtern</a></li>
+<li><a href="#folie-10">Folie 10: Create: Neue Datensätze hinzufügen</a></li>
+<li><a href="#folie-11">Folie 11: Update: Datensätze aktualisieren</a></li>
+<li><a href="#folie-12">Folie 12: Delete: Datensätze löschen</a></li>
+<li><a href="#folie-13">Folie 13: SQL – Übersicht: Komplexere SQL Abfragen</a></li>
+<li><a href="#folie-14">Folie 14: Aggregatfunktion</a></li>
+<li><a href="#folie-15">Folie 15: Beispiel Einträge</a></li>
+<li><a href="#folie-16">Folie 16: Weitere Bedingungen für SELECT</a></li>
+<li><a href="#folie-17">Folie 17: JOIN</a></li>
+<li><a href="#folie-18">Folie 18: INNER und OUTER JOIN</a></li>
+<li><a href="#folie-19">Folie 19: Fragen?</a></li></ol><p><a href="#pruefhinweise">Prüfhinweise zur Originalquelle</a></p></nav>
+<main id="inhalt" tabindex="-1">
+<section id="folie-1" aria-labelledby="titel-1">
+<h2 id="titel-1">Folie 1: Structured Query Language</h2>
+<p>INF1006 Praktische Informatik 2, von Prof. Dr. Weigel.</p><p>Technische Hochschule Mittelhessen (THM), Campus Gießen, Fachbereich MNI (Mathematik, Naturwissenschaften und Informatik).</p><p>Vertiefung: Datenbanken Kompaktkurs, Kapitel 6 und 7.</p>
+<p class="slide-nav"><a href="#toc">Zum Inhaltsverzeichnis</a> · <a href="#folie-2">Nächste Folie (2)</a></p>
+</section>
+<section id="folie-2" aria-labelledby="titel-2">
+<h2 id="titel-2">Folie 2: Wie sprechen wir mit einer relationalen Datenbank?</h2>
+<p><span lang="en">Structured Query Language</span> (SQL) ist eine standardisierte Sprache zur Datendefinition und Anfragen an relationale Datenbanken. Wir konzentrieren uns auf den systemübergreifenden Kern von SQL. Je nach Datenbank gibt es Erweiterungen zum Standard.</p><p>SQL umfasst Datendefinitionssprache und Datenmanipulationssprache, basierend auf CRUD:</p><dl><dt lang="en">Create</dt><dd>Erstellen und Speichern von neuen Daten.</dd><dt lang="en">Read</dt><dd>Lesen von existierenden Daten.</dd><dt lang="en">Update</dt><dd>Aktualisieren von bestehenden Daten.</dd><dt lang="en">Delete</dt><dd>Löschen von bestehenden Daten.</dd></dl><h3>Diagramm: Anwendungen, DBMS und Datenbank</h3><p>Mehrere Anwendungen (Anwendung 1 bis Anwendung n) stehen jeweils über bidirektionale Pfeile mit dem DBMS in Verbindung. Das DBMS ist seinerseits über einen bidirektionalen Pfeil mit der Datenbank verbunden. Die Anwendungen sind nicht direkt mit der Datenbank verbunden.</p><p class="source">Bildquelle laut Folie: Heuer, Saake, et al., Datenbanken Kompaktkurs.</p>
+<p class="slide-nav"><a href="#folie-1">Vorherige Folie (1)</a> · <a href="#toc">Zum Inhaltsverzeichnis</a> · <a href="#folie-3">Nächste Folie (3)</a></p>
+</section>
+<section id="folie-3" aria-labelledby="titel-3">
+<h2 id="titel-3">Folie 3: SQL – Übersicht: Datendefinition</h2>
+<ol><li><a href="#folie-4">Datendefinition mit SQL</a> (aktueller Abschnitt der Originalfolie)</li><li><a href="#folie-9">Datenabfrage und -manipulation (CRUD)</a></li><li><a href="#folie-14">Komplexere SQL Abfragen</a></li></ol><p>Vertiefung: Datenbanken Kompaktkurs, Kapitel 6.</p>
+<p class="slide-nav"><a href="#folie-2">Vorherige Folie (2)</a> · <a href="#toc">Zum Inhaltsverzeichnis</a> · <a href="#folie-4">Nächste Folie (4)</a></p>
+</section>
+<section id="folie-4" aria-labelledby="titel-4">
+<h2 id="titel-4">Folie 4: Erstellen einer neuen Tabelle</h2>
+<p>Neue Relationen können mit <code>CREATE TABLE</code> angelegt werden. Die Folie sagt: Attribute können NULL sein, außer bei PRIMARY KEY, UNIQUE oder NOT NULL.</p><pre><code>CREATE TABLE tabellen_name (
+    attribut1 Wertebereich1,
+    attribut2 Wertebereich2,
+    attribut3 Wertebereich3,
+
+    PRIMARY KEY (attribut1),
+
+    UNIQUE (attribut2),
+
+    FOREIGN KEY (attribut3) REFERENCES tabelle_b(attribut));</code></pre><h3>Zuordnung der grafischen Klammern zum Code</h3><ul><li>Die ersten drei Zeilen innerhalb der Klammer definieren die Attribute bzw. Spalten der Tabelle.</li><li><code>PRIMARY KEY (attribut1)</code>: Attribut1 wird als Primärschlüssel gesetzt.</li><li><code>UNIQUE (attribut2)</code>: Attribut2 hat laut Folie immer einzigartige Werte.</li><li><code>FOREIGN KEY (attribut3) REFERENCES tabelle_b(attribut)</code>: Fremdschlüssel für tabelle_b.</li></ul>
+<p class="slide-nav"><a href="#folie-3">Vorherige Folie (3)</a> · <a href="#toc">Zum Inhaltsverzeichnis</a> · <a href="#folie-5">Nächste Folie (5)</a></p>
+</section>
+<section id="folie-5" aria-labelledby="titel-5">
+<h2 id="titel-5">Folie 5: Standardtypen</h2>
+<dl><dt><code>INTEGER</code> und <code>INT [UNSIGNED]</code></dt><dd>Für ganzzahlige Werte.</dd><dt><code>FLOAT(p)</code></dt><dd>Für Fließkommazahlen mit der Genauigkeit p (Bits, z. B. FLOAT(32)).</dd><dt><code>DECIMAL(p, q)</code> und <code>NUMERIC(p, q)</code></dt><dd>Für Festkommazahlen mit p Ziffern und davon q Nachkommastellen.</dd><dt><code>CHAR(n)</code></dt><dd>Für Zeichenketten fester Länge n.</dd><dt><code>VARCHAR(n)</code></dt><dd>Für Zeichenketten variabler Länge bis zur Maximallänge n.</dd><dt><code>BIT(n)</code>, <code>VARBINARY(n)</code></dt><dd>Für Bitfolgen mit fester oder variabler Länge.</dd><dt><code>DATE</code>, <code>TIME</code> beziehungsweise <code>TIMESTAMP</code></dt><dd>Für Datums-, Zeit- und kombinierte Angaben.</dd></dl>
+<p class="slide-nav"><a href="#folie-4">Vorherige Folie (4)</a> · <a href="#toc">Zum Inhaltsverzeichnis</a> · <a href="#folie-6">Nächste Folie (6)</a></p>
+</section>
+<section id="folie-6" aria-labelledby="titel-6">
+<h2 id="titel-6">Folie 6: Einschränken eines Wertebereichs</h2>
+<p><code>CHECK</code> wird verwendet, um eine Bedingung für Werte in einer Spalte oder für mehrere Spalten in einer Tabelle zu definieren. Es stellt eine Integritätsprüfung dar, die sicherstellt, dass die eingegebenen Daten einer bestimmten Regel entsprechen.</p><pre><code>CREATE TABLE pokemon (
+    id INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+    hp INT DEFAULT 100 CHECK (hp &gt;= 1 AND hp &lt;= 999),
+    name VARCHAR(50) NOT NULL);</code></pre><h3>Erläuterungen zu den farbigen Pfeilen</h3><ul><li>Bei <code>UNSIGNED</code>: „Nur positive Werte“ (Wortlaut der Folie).</li><li>Bei <code>PRIMARY KEY</code>: Kurzdefinition eines Primärschlüssels; Primärschlüssel dürfen nie NULL sein.</li><li>Bei <code>CHECK (hp &gt;= 1 AND hp &lt;= 999)</code>: Erlaubt nur Einträge zwischen 1 und 999.</li><li>Bei <code>NOT NULL</code> in der Spalte name: Der Name darf nie NULL sein.</li></ul><p class="note"><strong>Fachlicher Zusatzhinweis (nach Review, nicht Originalfolie):</strong> CHECK allein verbietet NULL nicht. Für hp ist kein NOT NULL angegeben; NULL ist daher durch diese CHECK-Bedingung nicht ausgeschlossen. Die späteren Beispiele mit hp = 0 widersprechen dem hier gezeigten CHECK, sofern dasselbe Schema vorausgesetzt wird. Weitere <a href="#hinweis-f6">Prüfhinweise zu Folie 6</a>.</p><h3>Entitätsdiagramm: Pokemon</h3><p>Die Entität Pokemon besitzt die folgenden Attribute:</p><ul><li>ID: INTEGER, Primärschlüssel (PK).</li><li>HP: INTEGER BETWEEN 1 AND 999.</li><li>Name: STRING NOT NULL.</li></ul><p class="source">Diagrammquelle auf der Folie: PlantUML, Pokemon.puml.</p>
+<p class="slide-nav"><a href="#folie-5">Vorherige Folie (5)</a> · <a href="#toc">Zum Inhaltsverzeichnis</a> · <a href="#folie-7">Nächste Folie (7)</a></p>
+</section>
+<section id="folie-7" aria-labelledby="titel-7">
+<h2 id="titel-7">Folie 7: Ändern und Löschen von Tabellen</h2>
+<h3>Ändern mit ALTER</h3><p>Existierende Tabellen können mit und ohne bereits existierende Datensätze verändert werden, zum Beispiel:</p><pre><code>ALTER TABLE tabellen_name
+    ADD COLUMN attribut1 Wertebereich1;</code></pre><p>Bei Einschränkungen mit NOT NULL muss laut Folie ein DEFAULT Wert angegeben werden, zum Beispiel:</p><pre><code>ALTER TABLE pokemon
+    ADD COLUMN primary_type varchar(30)
+        NOT NULL DEFAULT &#39;Normal&#39;;</code></pre><h3>Löschen mit DROP</h3><p>Löschen einer Tabelle mit allen gespeicherten Datensätzen:</p><pre><code>DROP TABLE tabellen_name</code></pre><p>Sollte es Abhängigkeiten aus anderen Tabellen geben (FOREIGN KEY), wird der Befehl laut Folie fehlschlagen. Löschen mit Abhängigkeiten:</p><pre><code>DROP TABLE tabellen_name CASCADE</code></pre>
+<p class="slide-nav"><a href="#folie-6">Vorherige Folie (6)</a> · <a href="#toc">Zum Inhaltsverzeichnis</a> · <a href="#folie-8">Nächste Folie (8)</a></p>
+</section>
+<section id="folie-8" aria-labelledby="titel-8">
+<h2 id="titel-8">Folie 8: SQL – Übersicht: Datenabfrage und -manipulation</h2>
+<ol><li><a href="#folie-4">Datendefinition mit SQL</a></li><li><a href="#folie-9">Datenabfrage und -manipulation (CRUD)</a> (aktueller Abschnitt der Originalfolie)</li><li><a href="#folie-14">Komplexere SQL Abfragen</a></li></ol><p>Vertiefung: Datenbanken Kompaktkurs, Kapitel 6.</p>
+<p class="slide-nav"><a href="#folie-7">Vorherige Folie (7)</a> · <a href="#toc">Zum Inhaltsverzeichnis</a> · <a href="#folie-9">Nächste Folie (9)</a></p>
+</section>
+<section id="folie-9" aria-labelledby="titel-9">
+<h2 id="titel-9">Folie 9: Read: Datensätze auslesen und filtern</h2>
+<p>Der SELECT-Befehl in SQL wird verwendet, um Daten aus einer oder mehreren Tabellen einer Datenbank abzurufen, basierend auf den angegebenen Spalten und optionalen Bedingungen.</p><h3>Entitätsdiagramm: Pokemon</h3><p>Die Entität Pokemon besitzt die folgenden Attribute:</p><ul><li>ID: INTEGER, Primärschlüssel (PK).</li><li>HP: INTEGER BETWEEN 1 AND 999.</li><li>Name: STRING NOT NULL.</li></ul><p class="source">Diagrammquelle auf der Folie: PlantUML, Pokemon.puml.</p><h3>Beispiel 1: Alle Spalten von Pokemon</h3><pre><code>SELECT * FROM pokemon;</code></pre><table><caption>Beispielausgabe: alle Spalten</caption><thead><tr><th scope="col">id</th><th scope="col">hp</th><th scope="col">name</th></tr></thead><tbody><tr><th scope="row">25</th><td>35</td><td>Pikachu</td></tr>
+<tr><th scope="row">1</th><td>40</td><td>Bisasam</td></tr>
+<tr><th scope="row">4</th><td>39</td><td>Glumanda</td></tr>
+<tr><th scope="row">7</th><td>0</td><td>Schiggy</td></tr>
+<tr><th scope="row">17</th><td>50</td><td>Tauboga</td></tr>
+<tr><th scope="row">10</th><td>0</td><td>Raupy</td></tr></tbody></table><h3>Beispiel 2: Namen kampfbereiter Pokemon</h3><pre><code>SELECT name, hp
+    FROM pokemon
+    WHERE hp &gt; 0;</code></pre><table><caption>Beispielausgabe: hp größer als 0</caption><thead><tr><th scope="col">name</th><th scope="col">hp</th></tr></thead><tbody><tr><th scope="row">Pikachu</th><td>35</td></tr>
+<tr><th scope="row">Bisasam</th><td>40</td></tr>
+<tr><th scope="row">Glumanda</th><td>39</td></tr>
+<tr><th scope="row">Tauboga</th><td>50</td></tr></tbody></table><h3>Beispiel 3: Abfrage nach dem Namen Raupy</h3><p>Die Originalfolie verwendet hier erneut die Überschrift „Namen kampfbereiter Pokemon“; die tatsächliche Abfrage filtert nach dem Namen Raupy.</p><pre><code>SELECT id, name
+    FROM pokemon
+    WHERE name = &#39;Raupy&#39;;</code></pre><table><caption>Beispielausgabe: Raupy</caption><thead><tr><th scope="col">id</th><th scope="col">name</th></tr></thead><tbody><tr><th scope="row">10</th><td>Raupy</td></tr></tbody></table>
+<p class="slide-nav"><a href="#folie-8">Vorherige Folie (8)</a> · <a href="#toc">Zum Inhaltsverzeichnis</a> · <a href="#folie-10">Nächste Folie (10)</a></p>
+</section>
+<section id="folie-10" aria-labelledby="titel-10">
+<h2 id="titel-10">Folie 10: Create: Neue Datensätze hinzufügen</h2>
+<p>INSERT fügt neue Datensätze einer existierenden Tabelle hinzu.</p><h3>Die drei INSERT-Beispiele</h3><pre><code>INSERT
+    INTO pokemon
+    VALUES (25, 74, &#39;Pikachu&#39;);
+
+INSERT
+    INTO pokemon ( hp, name )
+    VALUES (777, &#39;Mewto&#39;);
+
+INSERT
+    INTO pokemon ( name )
+    VALUES (&#39;Taubsi&#39;);</code></pre><h3>Entitätsdiagramm: Pokemon</h3><p>Die Entität Pokemon besitzt die folgenden Attribute:</p><ul><li>ID: INTEGER, Primärschlüssel (PK).</li><li>HP: INTEGER BETWEEN 1 AND 999.</li><li>Name: STRING NOT NULL.</li></ul><p class="source">Diagrammquelle auf der Folie: PlantUML, Pokemon.puml.</p><table><caption>Beispieltabelle nach den drei INSERT-Anweisungen</caption><thead><tr><th scope="col">id</th><th scope="col">hp</th><th scope="col">name</th></tr></thead><tbody><tr><th scope="row">25</th><td>74</td><td>Pikachu</td></tr>
+<tr><th scope="row">26</th><td>777</td><td>Mewto</td></tr>
+<tr><th scope="row">27</th><td>100</td><td>Taubsi</td></tr></tbody></table><p>Die grafische Klammer umfasst die IDs 26 und 27: Die automatische Erzeugung dieser IDs funktioniert nur bei AUTO_INCREMENT. Der hervorgehobene Wert 100 bei Taubsi ist der Default-Wert laut Schema auf <a href="#folie-6">Folie 6</a>.</p>
+<p class="slide-nav"><a href="#folie-9">Vorherige Folie (9)</a> · <a href="#toc">Zum Inhaltsverzeichnis</a> · <a href="#folie-11">Nächste Folie (11)</a></p>
+</section>
+<section id="folie-11" aria-labelledby="titel-11">
+<h2 id="titel-11">Folie 11: Update: Datensätze aktualisieren</h2>
+<h3>Befehl und Syntax</h3><p>Der UPDATE-Befehl in SQL wird verwendet, um bestehende Datensätze in einer Tabelle basierend auf bestimmten Bedingungen zu ändern.</p><pre><code>UPDATE tabellen_name
+SET
+    attribut1 = ausdruck1
+    ...
+    attributn = ausdruckn
+[ WHERE bedingung ];</code></pre><h3>Beispiel: Wiederbeleben vom Pokemon Schiggy</h3><pre><code>UPDATE pokemon
+    SET hp = 100
+    WHERE id = 7 AND hp = 0;</code></pre><p>Visuelle Hervorhebung: Der Datensatz mit id 7 (Schiggy) wird geändert; sein hp-Wert wechselt von 0 auf 100. Alle anderen Werte bleiben unverändert.</p><table><caption>Vorher</caption><thead><tr><th scope="col">id</th><th scope="col">hp</th><th scope="col">name</th></tr></thead><tbody><tr><th scope="row">25</th><td>35</td><td>Pikachu</td></tr>
+<tr><th scope="row">1</th><td>40</td><td>Bisasam</td></tr>
+<tr><th scope="row">4</th><td>39</td><td>Glumanda</td></tr>
+<tr><th scope="row">7</th><td>0</td><td>Schiggy</td></tr>
+<tr><th scope="row">17</th><td>50</td><td>Tauboga</td></tr>
+<tr><th scope="row">10</th><td>0</td><td>Raupy</td></tr></tbody></table><table><caption>Nachher</caption><thead><tr><th scope="col">id</th><th scope="col">hp</th><th scope="col">name</th></tr></thead><tbody><tr><th scope="row">25</th><td>35</td><td>Pikachu</td></tr>
+<tr><th scope="row">1</th><td>40</td><td>Bisasam</td></tr>
+<tr><th scope="row">4</th><td>39</td><td>Glumanda</td></tr>
+<tr><th scope="row">7</th><td>100</td><td>Schiggy</td></tr>
+<tr><th scope="row">17</th><td>50</td><td>Tauboga</td></tr>
+<tr><th scope="row">10</th><td>0</td><td>Raupy</td></tr></tbody></table>
+<p class="slide-nav"><a href="#folie-10">Vorherige Folie (10)</a> · <a href="#toc">Zum Inhaltsverzeichnis</a> · <a href="#folie-12">Nächste Folie (12)</a></p>
+</section>
+<section id="folie-12" aria-labelledby="titel-12">
+<h2 id="titel-12">Folie 12: Delete: Datensätze löschen</h2>
+<p>Löschoperationen können fehlschlagen, wenn ein zu löschender Datensatz von einer anderen Tabelle mit einem Fremdschlüssel referenziert wird.</p><h3>Beispiel 1: Löschen eines bestimmten Pokemon</h3><pre><code>DELETE
+    FROM pokemon
+    WHERE id = 17;</code></pre><p>Die rote Durchstreichung markiert Tauboga (id 17, hp 50) als gelöscht. In der Originalfolie werden auch die gelöschten Zeilen noch angezeigt.</p><table><caption>DELETE WHERE id = 17 – Löschstatus der Datensätze</caption><thead><tr><th scope="col">id</th><th scope="col">hp</th><th scope="col">name</th><th scope="col">Löschstatus (aus der Grafik)</th></tr></thead><tbody><tr><th scope="row">25</th><td>35</td><td>Pikachu</td><td>Nicht gelöscht</td></tr>
+<tr><th scope="row">1</th><td>40</td><td>Bisasam</td><td>Nicht gelöscht</td></tr>
+<tr><th scope="row">4</th><td>39</td><td>Glumanda</td><td>Nicht gelöscht</td></tr>
+<tr><th scope="row">7</th><td>0</td><td>Schiggy</td><td>Nicht gelöscht</td></tr>
+<tr><th scope="row">17</th><td>50</td><td>Tauboga</td><td>Gelöscht</td></tr>
+<tr><th scope="row">10</th><td>0</td><td>Raupy</td><td>Nicht gelöscht</td></tr></tbody></table><h3>Beispiel 2: Löschen aller Pokemon mit 0 Lebenspunkten</h3><pre><code>DELETE
+    FROM pokemon
+    WHERE hp = 0;</code></pre><p>Die roten Durchstreichungen markieren Schiggy (id 7) und Raupy (id 10) als gelöscht. Beide haben hp 0. Die Beispiele sind getrennte Varianten, keine aufeinanderfolgenden Löschungen.</p><table><caption>DELETE WHERE hp = 0 – Löschstatus der Datensätze</caption><thead><tr><th scope="col">id</th><th scope="col">hp</th><th scope="col">name</th><th scope="col">Löschstatus (aus der Grafik)</th></tr></thead><tbody><tr><th scope="row">25</th><td>35</td><td>Pikachu</td><td>Nicht gelöscht</td></tr>
+<tr><th scope="row">1</th><td>40</td><td>Bisasam</td><td>Nicht gelöscht</td></tr>
+<tr><th scope="row">4</th><td>39</td><td>Glumanda</td><td>Nicht gelöscht</td></tr>
+<tr><th scope="row">7</th><td>0</td><td>Schiggy</td><td>Gelöscht</td></tr>
+<tr><th scope="row">17</th><td>50</td><td>Tauboga</td><td>Nicht gelöscht</td></tr>
+<tr><th scope="row">10</th><td>0</td><td>Raupy</td><td>Gelöscht</td></tr></tbody></table>
+<p class="slide-nav"><a href="#folie-11">Vorherige Folie (11)</a> · <a href="#toc">Zum Inhaltsverzeichnis</a> · <a href="#folie-13">Nächste Folie (13)</a></p>
+</section>
+<section id="folie-13" aria-labelledby="titel-13">
+<h2 id="titel-13">Folie 13: SQL – Übersicht: Komplexere SQL Abfragen</h2>
+<ol><li><a href="#folie-4">Datendefinition mit SQL</a></li><li><a href="#folie-9">Datenabfrage und -manipulation (CRUD)</a></li><li><a href="#folie-14">Komplexere SQL Abfragen</a> (aktueller Abschnitt der Originalfolie)</li></ol><p>Vertiefung: Datenbanken Kompaktkurs, Kapitel 7.</p>
+<p class="slide-nav"><a href="#folie-12">Vorherige Folie (12)</a> · <a href="#toc">Zum Inhaltsverzeichnis</a> · <a href="#folie-14">Nächste Folie (14)</a></p>
+</section>
+<section id="folie-14" aria-labelledby="titel-14">
+<h2 id="titel-14">Folie 14: Aggregatfunktion</h2>
+<p>Eine Aggregatfunktion in SQL fasst mehrere Werte einer Spalte zu einem einzigen Wert zusammen, wie zum Beispiel SUM, AVG, COUNT, MAX oder MIN.</p><h3>Zählen der Pokemon Einträge</h3><pre><code>SELECT COUNT(*) FROM pokemon;</code></pre><h3>Rückgabe der maximalen Seltenheit eines Pokemon</h3><pre><code>SELECT MAX(rarity) FROM pokemon;</code></pre><h3>Rückgabe der durchschnittlichen Levels der Pokemon</h3><pre><code>SELECT AVG(level) FROM pokemon;</code></pre><h3>Name(n) und Level des/der Pokemon mit dem höchsten Level</h3><pre><code>SELECT name, level FROM pokemon WHERE level = (SELECT MAX(level) FROM pokemon);</code></pre>
+<p class="slide-nav"><a href="#folie-13">Vorherige Folie (13)</a> · <a href="#toc">Zum Inhaltsverzeichnis</a> · <a href="#folie-15">Nächste Folie (15)</a></p>
+</section>
+<section id="folie-15" aria-labelledby="titel-15">
+<h2 id="titel-15">Folie 15: Beispiel Einträge</h2>
+<table><caption>Beispieldaten mit Primärschlüssel id</caption><thead><tr><th scope="col">id (PK)</th><th scope="col">name</th><th scope="col">level</th><th scope="col">trainer_name</th><th scope="col">rarity</th><th scope="col">primary_type</th></tr></thead><tbody><tr><th scope="row">1</th><td>Pikachu</td><td>35</td><td>Ash</td><td>4</td><td>Elektro</td></tr>
+<tr><th scope="row">2</th><td>Glurak</td><td>50</td><td>Ash</td><td>5</td><td>Feuer</td></tr>
+<tr><th scope="row">3</th><td>Schiggy</td><td>25</td><td>Misty</td><td>1</td><td>Wasser</td></tr>
+<tr><th scope="row">4</th><td>Bisasam</td><td>30</td><td>Rocko</td><td>2</td><td>Pflanze</td></tr>
+<tr><th scope="row">5</th><td>Relaxo</td><td>40</td><td>Ash</td><td>4</td><td>Normal</td></tr>
+<tr><th scope="row">6</th><td>Garados</td><td>45</td><td>Misty</td><td>5</td><td>Wasser</td></tr>
+<tr><th scope="row">7</th><td>Pummeluff</td><td>20</td><td>Rocko</td><td>3</td><td>Fee</td></tr>
+<tr><th scope="row">8</th><td>Enton</td><td>28</td><td>Misty</td><td>1</td><td>Wasser</td></tr>
+<tr><th scope="row">9</th><td>Dragoran</td><td>60</td><td>Ash</td><td>5</td><td>Drache</td></tr></tbody></table>
+<p class="slide-nav"><a href="#folie-14">Vorherige Folie (14)</a> · <a href="#toc">Zum Inhaltsverzeichnis</a> · <a href="#folie-16">Nächste Folie (16)</a></p>
+</section>
+<section id="folie-16" aria-labelledby="titel-16">
+<h2 id="titel-16">Folie 16: Weitere Bedingungen für SELECT</h2>
+<h3>ORDER BY</h3><p>Sortiert die Ergebnisse nach einer oder mehreren Spalten (aufsteigend oder absteigend).</p><pre><code>SELECT * FROM pokemon ORDER BY level DESC;</code></pre><h3>GROUP BY</h3><p>Gruppiert Datensätze basierend auf einer Spalte, oft mit Aggregatfunktionen.</p><pre><code>SELECT primary_type, COUNT(*) FROM pokemon GROUP BY primary_type;</code></pre><h3>HAVING</h3><p>Filtert Gruppen nach der Anwendung von Aggregatfunktionen.</p><pre><code>SELECT trainer_name, AVG(level) FROM pokemon
+    GROUP BY trainer_name HAVING AVG(level) &gt; 20;</code></pre><h3>LIMIT</h3><p>Beschränkt die Anzahl der zurückgegebenen Zeilen.</p><pre><code>SELECT * FROM pokemon LIMIT 10 [OFFSET 5];</code></pre><h3>DISTINCT</h3><p>Entfernt Duplikate aus den Ergebnissen.</p><pre><code>SELECT DISTINCT primary_type FROM pokemon;</code></pre>
+<p class="slide-nav"><a href="#folie-15">Vorherige Folie (15)</a> · <a href="#toc">Zum Inhaltsverzeichnis</a> · <a href="#folie-17">Nächste Folie (17)</a></p>
+</section>
+<section id="folie-17" aria-labelledby="titel-17">
+<h2 id="titel-17">Folie 17: JOIN</h2>
+<p>JOIN verknüpft Daten aus zwei oder mehr Tabellen basierend auf einer gemeinsamen Spalte (einem Schlüssel) und ermöglicht es, Informationen zusammenzuführen, die logisch zusammengehören.</p><p>Beispiel: Wir möchten die PokeCenter-Tabelle, welche wir für die 3NF in zwei Tabellen geteilt haben, wieder zu einer Tabelle zusammenführen.</p><h3>Entitätsdiagramme der beiden Tabellen</h3><ul><li>PokeCenter: ID (INTEGER, Primärschlüssel), City (STRING, Fremdschlüssel), Sister (STRING).</li><li>CityRegion: City (STRING, Primärschlüssel), Region (STRING).</li></ul><p>Die Verknüpfung erfolgt über City. Im SQL-Code werden die Namen <code>pokecenter</code> und <code>city_region</code> verwendet.</p><table><caption>Ausgangstabelle PokeCenter</caption><thead><tr><th scope="col">id</th><th scope="col">city</th><th scope="col">sister</th></tr></thead><tbody><tr><th scope="row">1</th><td>Marmoria City</td><td>Joy</td></tr>
+<tr><th scope="row">2</th><td>Azuria City</td><td>Joy</td></tr>
+<tr><th scope="row">3</th><td>Viola City</td><td>Joy</td></tr>
+<tr><th scope="row">4</th><td>Dukatia City</td><td>Joy</td></tr>
+<tr><th scope="row">5</th><td>Marmoria City</td><td>Emily</td></tr></tbody></table><table><caption>Ausgangstabelle CityRegion</caption><thead><tr><th scope="col">city</th><th scope="col">region</th></tr></thead><tbody><tr><th scope="row">Marmoria City</th><td>Kanto</td></tr>
+<tr><th scope="row">Azuria City</th><td>Kanto</td></tr>
+<tr><th scope="row">Viola City</th><td>Johto</td></tr>
+<tr><th scope="row">Dukatia City</th><td>Johto</td></tr></tbody></table><h3>SQL-Abfrage und Ergebnis</h3><pre><code>SELECT pokecenter.city, city_region.region,
+pokecenter.sister
+FROM pokecenter
+JOIN city_region ON city_region.city = pokecenter.city;</code></pre><p>Die farbigen Spaltenköpfe kennzeichnen die Herkunft: city und sister stammen aus pokecenter; region stammt aus city_region.</p><table><caption>Ergebnisausschnitt laut Folie</caption><thead><tr><th scope="col">city</th><th scope="col">region</th><th scope="col">sister</th></tr></thead><tbody><tr><td>Marmoria City</td><td>Kanto</td><td>Joy</td></tr>
+<tr><td>Azuria City</td><td>Kanto</td><td>Joy</td></tr>
+<tr><td>…</td><td>…</td><td>…</td></tr></tbody></table><p>Die Auslassungszeichen sind im Original enthalten; die Folie zeigt nicht die gesamte Ergebnistabelle.</p><p class="source">PlantUML: 12-Normalformen/3NF-Good-No-Transitive-Dependency.puml.</p>
+<p class="slide-nav"><a href="#folie-16">Vorherige Folie (16)</a> · <a href="#toc">Zum Inhaltsverzeichnis</a> · <a href="#folie-18">Nächste Folie (18)</a></p>
+</section>
+<section id="folie-18" aria-labelledby="titel-18">
+<h2 id="titel-18">Folie 18: INNER und OUTER JOIN</h2>
+<h3>Gemeinsame Ausgangsdaten für die vier JOIN-Varianten</h3><table><caption>Linke Tabelle: pokecenter</caption><thead><tr><th scope="col">id</th><th scope="col">city</th><th scope="col">sister</th></tr></thead><tbody><tr><th scope="row">1</th><td>Marmoria City</td><td>Joy</td></tr>
+<tr><th scope="row">2</th><td>Azuria City</td><td>Joy</td></tr>
+<tr><th scope="row">3</th><td>Missing City</td><td>Joy</td></tr>
+<tr><th scope="row">4</th><td>Dukatia City</td><td>Joy</td></tr></tbody></table><table><caption>Rechte Tabelle: city_region</caption><thead><tr><th scope="col">city</th><th scope="col">region</th></tr></thead><tbody><tr><th scope="row">Marmoria City</th><td>Kanto</td></tr>
+<tr><th scope="row">Azuria City</th><td>Kanto</td></tr>
+<tr><th scope="row">Viola City</th><td>Johto</td></tr>
+<tr><th scope="row">Dukatia City</th><td>Johto</td></tr></tbody></table><p>Die beiden grün markierten Städtenamen im Original sind Missing City links (kein Treffer rechts) und Viola City rechts (kein Treffer links).</p><h3>INNER JOIN</h3><p>Datensätze aus beiden Tabellen, nur bei Match.</p><pre><code>SELECT pokecenter.city, city_region.region, pokecenter.sister
+FROM pokecenter
+JOIN city_region ON city_region.city = pokecenter.city;</code></pre><p>Ergebnis laut Folie: 3 Zeilen für die Einträge mit ID 1, 2 und 4. Keine Zeile für ID 3, da Missing City nicht in CityRegion existiert.</p><h3>FULL OUTER JOIN</h3><p>Datensätze aus beiden Tabellen, fehlende Werte sind NULL.</p><pre><code>SELECT pokecenter.city, city_region.region, pokecenter.sister
+FROM pokecenter
+FULL OUTER JOIN city_region ON city_region.city = pokecenter.city;</code></pre><p>Ergebnis laut Folie: 5 Zeilen, volle Zeilen für ID 1, 2 und 4, zusätzlich (Missing City, NULL, Joy) und (Viola City, Johto, NULL).</p><h3>LEFT OUTER JOIN</h3><p>Nur Datensätze aus der linken Tabelle, fehlende Werte sind NULL (Kurzbeschreibung der Folie).</p><pre><code>SELECT pokecenter.city, city_region.region, pokecenter.sister
+FROM pokecenter
+LEFT JOIN city_region ON city_region.city = pokecenter.city;</code></pre><p>Ergebnis laut Folie: 4 Zeilen, volle Zeilen für ID 1, 2 und 4, zusätzlich (Missing City, NULL, Joy).</p><h3>RIGHT OUTER JOIN</h3><p>Nur Datensätze aus der rechten Tabelle, fehlende Werte sind NULL (Kurzbeschreibung der Folie).</p><pre><code>SELECT pokecenter.city, city_region.region, pokecenter.sister
+FROM pokecenter
+RIGHT JOIN city_region ON city_region.city = pokecenter.city;</code></pre><p>Ergebnis laut Folie: 4 Zeilen, volle Zeilen für ID 1, 2 und 4, zusätzlich (Viola City, Johto, NULL).</p><p>Die genannten IDs dienen in der Folie zur Zuordnung der Ausgangsdatensätze; die Abfragen wählen die drei Spalten city, region und sister aus, nicht die ID.</p><p class="note"><strong>Fachlicher Zusatzhinweis (nach Review, nicht Originalfolie):</strong> Die Originalfolie nennt beim FULL OUTER JOIN und RIGHT OUTER JOIN für den ausschließlich rechts vorhandenen Datensatz (Viola City, Johto, NULL). Bei der tatsächlich gezeigten SELECT-Projektion ist das Ergebnis dagegen (NULL, Johto, NULL), weil pokecenter.city aus der linken Tabelle stammt. Der Independent Reviewer hat dies zusätzlich mit SQLite geprüft. Die ursprünglichen Abfragen und Beispielergebnisse bleiben erhalten. Siehe <a href="#hinweis-f18">Prüfhinweis zu Folie 18</a>.</p>
+<p class="slide-nav"><a href="#folie-17">Vorherige Folie (17)</a> · <a href="#toc">Zum Inhaltsverzeichnis</a> · <a href="#folie-19">Nächste Folie (19)</a></p>
+</section>
+<section id="folie-19" aria-labelledby="titel-19">
+<h2 id="titel-19">Folie 19: Fragen?</h2>
+<h3>Bildbeschreibung: SQL-Injection-Comic</h3><p>Ein vierteiliger englischsprachiger Comic zeigt ein Telefonat zwischen der Schule und der Mutter eines Schülers. Die Schule meldet Computerprobleme. Die Mutter fragt, ob ihr Sohn etwas kaputt gemacht habe. Die Schule erkundigt sich, ob der Sohn wirklich einen Namen trägt, der neben Robert auch einen SQL-Befehl zum Löschen der Tabelle Students enthält. Die Mutter bestätigt dies und nennt ihn „Little Bobby Tables“. Die Schule hat die Schülerdatensätze des Jahres verloren. Die Mutter antwortet sinngemäß, sie hoffe, die Schule habe gelernt, ihre Datenbankeingaben zu bereinigen.</p><p>Zeichengetreue Namenszeichenfolge im dritten Bild (Zeilenumbruch der Sprechblase als Leerzeichen; historisches Lehrbeispiel, nicht zur Ausführung): <code>Robert&#39;); DROP TABLE Students;--</code>.</p><p>Die Pointe: Ein als Name übergebener Text wird offenbar als SQL-Code interpretiert; eine harmlose Dateneingabe kann dadurch eine Löschoperation auslösen. Dies illustriert SQL-Injection. Diese Erläuterung ist eine beschreibende Ergänzung, kein zusätzliches Beispiel zur Ausführung.</p><p class="source">Comicquelle laut Originalfolie: xkcd, Nummer 327 (https://xkcd.com/327/).</p>
+<p class="slide-nav"><a href="#folie-18">Vorherige Folie (18)</a> · <a href="#toc">Zum Inhaltsverzeichnis</a></p>
+</section>
+<section id="pruefhinweise"><h2>Prüfhinweise zur Originalquelle</h2><p>Die folgenden Hinweise stammen vom aufbereitenden Agenten und aus dem anschließenden KI-Review, nicht aus den Originalfolien. Sie markieren mögliche fachliche Inkonsistenzen, die vor einer Verwendung in der Lehre durch eine Fachperson geprüft werden sollten. Originalcode und Originalbeispieldaten wurden nicht korrigiert.</p><ul>
+<li><a href="#folie-4">Folie 4</a>: UNIQUE allein schließt NULL nicht in allen SQL-Systemen aus; die Aussage der Folie ist zu prüfen.</li>
+<li id="hinweis-f6"><a href="#folie-6">Folie 6</a>: UNSIGNED bezeichnet vorzeichenlose Werte, einschließlich null; die Beschriftung „Nur positive Werte“ ist möglicherweise ungenau. CHECK fordert hp mindestens 1, während spätere Beispielfolien (9, 11, 12) hp 0 enthalten. Die Beispiele wurden unverändert übernommen. Zusatz nach Review: CHECK allein lässt NULL zu, sofern keine weitere Einschränkung wie NOT NULL gilt.</li>
+<li><a href="#folie-7">Folie 7</a>: NOT NULL/DEFAULT und DROP CASCADE können vom Datenbanksystem und vom konkreten Tabellenzustand abhängen.</li>
+<li><a href="#folie-9">Folie 9</a>: Die Überschrift des dritten Beispiels entspricht nicht dessen Filterbedingung; der ursprüngliche SQL-Code ist erhalten.</li>
+<li><a href="#folie-16">Folie 16</a>: Die eckigen Klammern im LIMIT-Beispiel bezeichnen eine optionale Syntaxangabe, nicht zwingend wörtlichen ausführbaren SQL-Code.</li>
+<li id="hinweis-f18"><a href="#folie-18">Folie 18</a>: FULL/RIGHT OUTER JOIN wählen <code>pokecenter.city</code>, nicht <code>city_region.city</code>. Bei einer Zeile, die nur rechts vorhanden ist, wäre der ausgewählte linke city-Wert NULL. Die Folie nennt stattdessen Viola City. Für die gezeigten Spalten ist der geprüfte Ergebnisdatensatz (NULL, Johto, NULL); die Originalbeispiele wurden nicht geändert. Die Formulierung „Nur Datensätze aus der linken/rechten Tabelle“ ist als Erhalt der jeweiligen Seite zu verstehen; passende Daten der anderen Seite werden verbunden.</li>
+</ul><p>Die Folien enthalten unterschiedliche Beispieldatensätze. Sie sind nicht als eine einzige fortlaufende ausführbare Datenbankmigration behandelt worden.</p><p><a href="#toc">Zum Inhaltsverzeichnis</a></p></section>
+</main><footer><p>Original: 13-SQL.pdf, INF1006 Praktische Informatik 2, Prof. Dr. Weigel, 19 Seiten. Experiment EXP-001, A-naher Entwicklungslauf SQL run01, 14.12.2026; überarbeitete Fassung vom 15.12.2026. Keine externen Ressourcen erforderlich.</p></footer>
+</body></html>

@@ -1,0 +1,32 @@
+name: Portal checks
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22.16.0'
+          cache: npm
+      - run: npm ci
+      - run: npx playwright install --with-deps chromium
+      - name: Check static site at project URL prefix
+        run: |
+          site=$(mktemp -d)
+          ln -s "$PWD/docs" "$site/public-demos"
+          python3 -m http.server 4173 --bind 127.0.0.1 --directory "$site" &
+          server=$!
+          trap 'kill "$server"; rm -rf "$site"' EXIT
+          for i in $(seq 1 30); do
+            if curl -fsS http://127.0.0.1:4173/public-demos/ >/dev/null; then break; fi
+            sleep 1
+          done
+          npm run check

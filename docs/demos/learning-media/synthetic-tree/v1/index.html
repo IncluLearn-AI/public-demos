@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="de">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Binärer Suchbaum - synthetischer Übungsfall</title>
+<style>
+*{box-sizing:border-box}body{font:1.125rem/1.6 system-ui,sans-serif;color:#142532;background:#fff;margin:0 auto;padding:1rem;max-width:65rem}a{color:#124e86}a:focus-visible,button:focus-visible,select:focus-visible,summary:focus-visible,[tabindex]:focus-visible{outline:3px solid #9a4000;outline-offset:3px}nav ul{padding-inline-start:1.5rem}section{margin-block:2rem}table{border-collapse:collapse;width:100%;margin-block:1rem}th,td{border:1px solid #52616b;text-align:left;padding:.35rem;overflow-wrap:anywhere}pre{white-space:pre-wrap;overflow-wrap:anywhere;padding:1rem;background:#eef2f5;border:1px solid #52616b}button,select{font:inherit;min-height:44px;max-width:100%;margin:.3rem 0}label{display:block}button{padding:.35rem .7rem}#explorer{border:1px solid #52616b;padding:1rem}[hidden]{display:none!important}.note{border-left:4px solid #52616b;padding-left:1rem}
+</style></head>
+<body><a href="#main">Zum Hauptinhalt</a>
+<header><h1>Binärer Suchbaum - synthetischer Übungsfall</h1><p class="note">Synthetischer Demonstrator, KI-ASSISTIERT / UNGEPRUEFT. Keine Freigabe für Lehre und keine WCAG-Konformitätserklärung.</p></header>
+<nav aria-label="Inhaltsverzeichnis"><ul><li><a href="#overview">Überblick</a></li><li><a href="#tree">Baumstruktur</a></li><li><a href="#code">Quellcode</a></li><li><a href="#math">Notation</a></li><li><a href="#review">Quelle und Review</a></li></ul></nav>
+<main id="main" tabindex="-1">
+<section id="overview"><h2>Überblick</h2><p>Ein binärer Suchbaum hat höchstens zwei Kinder je Knoten. Kleinere Schlüssel liegen links, größere rechts. Beispiel mit Wurzel 8 und 5 Knoten.</p><p>Quelle: synthetische Folie, PDF-Seite 1.</p></section>
+<section id="tree"><h2>Baumstruktur</h2><p>Wurzel: 8. 5 Knoten. Die Tabelle enthält alle gerichteten Eltern-/Kind-Beziehungen.</p>
+<table id="tree-data"><caption>Struktur des binären Suchbaums</caption><thead><tr><th scope="col">Schlüssel</th><th scope="col">Elternknoten</th><th scope="col">Linkes Kind</th><th scope="col">Rechtes Kind</th></tr></thead><tbody><tr><th scope="row">8</th><td>keiner</td><td>3</td><td>10</td></tr>
+<tr><th scope="row">3</th><td>8</td><td>1</td><td>6</td></tr>
+<tr><th scope="row">10</th><td>8</td><td>keines</td><td>keines</td></tr>
+<tr><th scope="row">1</th><td>3</td><td>keines</td><td>keines</td></tr>
+<tr><th scope="row">6</th><td>3</td><td>keines</td><td>keines</td></tr></tbody></table>
+<div id="explorer" hidden><h3>Optionaler Baum-Explorer</h3><label for="node">Knoten wählen</label><select id="node"><option value="8" selected>8</option><option value="3">3</option><option value="10">10</option><option value="1">1</option><option value="6">6</option></select><p id="node-info" role="status" aria-atomic="true"></p><button type="button" id="parent">Zum Elternknoten</button> <button type="button" id="left">Zum linken Kind</button> <button type="button" id="right">Zum rechten Kind</button> <button type="button" id="root">Zur Wurzel</button></div>
+</section>
+<section id="code"><h2>Quellcode</h2><p>Python-Code. Einrückung gehört zum Code.</p><pre><code>def contains(root, key):
+    if root is None:
+        return False
+    if key == root.key:
+        return True
+    if key &lt; root.key:
+        return contains(root.left, key)
+    return contains(root.right, key)
+</code></pre></section>
+<section id="math"><h2>Mathematische Notation</h2><p>Kontext aus dem ungeprüften Semantikentwurf: Beispiel einer Potenznotation (kein Laufzeitgesetz des Suchbaums).</p><math display="block"><msup><mi>n</mi><mn>2</mn></msup></math><details><summary>Lineare Schreibweise</summary><p><code>n^2</code></p></details></section>
+<section id="review"><h2>Quelle und Review</h2><p>Dokument-ID: synthetic-bst-001; Version 0.2; PDF-Seite 1. Strukturierter Entwurf, keine aus PDF extrahierte Referenz.</p><p>Keine Unklarheiten im synthetischen Entwurf eingetragen; kein Prüfnachweis.</p><p>Fachreview, Browser-/Screenreader-Tests und Nutzertest: offen.</p></section>
+</main><footer><p>IncluLearn.AI – Learning Media Lab</p></footer>
+<script>
+"use strict";
+(() => {
+  const box=document.getElementById("explorer"), sel=document.getElementById("node"), info=document.getElementById("node-info");
+  const table=new Map(Array.from(document.querySelectorAll("#tree-data tbody tr"),r=>{const cells=Array.from(r.cells,c=>c.textContent.trim());return [cells[0],cells.slice(1)]}));
+  const root=sel.value;
+  const controls=["parent","left","right"].map(id=>document.getElementById(id));
+  function refresh(){const rel=table.get(sel.value);if(!rel)return;info.textContent="Knoten "+sel.value+". Elternknoten: "+rel[0]+". Linkes Kind: "+rel[1]+". Rechtes Kind: "+rel[2]+".";controls.forEach((b,i)=>{const available=table.has(rel[i]);b.setAttribute("aria-disabled",String(!available));});}
+  controls.forEach((b,i)=>b.addEventListener("click",()=>{const v=table.get(sel.value)[i];if(table.has(v)){sel.value=v;refresh();}}));
+  document.getElementById("root").addEventListener("click",()=>{sel.value=root;refresh();});sel.addEventListener("change",refresh);refresh();box.hidden=false;
+})();
+</script></body></html>

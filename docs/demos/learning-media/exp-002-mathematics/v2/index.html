@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Übung Diskrete Mathematik – Blatt 11: Kombinatorik, Folgen</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0 auto;max-width:65rem;padding:1rem;font:1.125rem/1.65 system-ui,sans-serif;color:#142532;background:#fff}
+a{color:#124e86;text-underline-offset:.15em}
+a:focus-visible,summary:focus-visible,[tabindex]:focus-visible{outline:3px solid #963b00;outline-offset:3px}
+h1,h2,h3{line-height:1.3;overflow-wrap:anywhere}
+nav{background:#edf3f7;padding:.7rem 1rem}
+section{margin-block:2rem}
+h2{border-bottom:1px solid #72818b;padding-bottom:.3rem}
+ol{padding-inline-start:1.8rem}
+li{margin-block:.45rem}
+math{font-size:1.08em}
+.term{display:inline-block}
+.sequence{line-height:2.1}
+details.linear{margin-block:.5rem 1rem;padding:.4rem .65rem;background:#edf3f7;border:1px solid #72818b}
+summary{cursor:pointer}
+code{font:1em/1.5 ui-monospace,Consolas,monospace;white-space:pre-wrap;overflow-wrap:anywhere}
+.note{border-left:4px solid #52616b;padding:.5rem .85rem;background:#f2f5f7}
+.source{font-size:.92em;color:#364f5d}
+footer{border-top:1px solid #72818b;padding-top:1rem}
+</style>
+</head>
+<body>
+<a href="#inhalt">Zum Hauptinhalt springen</a>
+<header><h1>Übung Diskrete Mathematik – Blatt 11</h1><p>Kombinatorik, Folgen</p>
+<p class="note"><strong>Nach KI-Review überarbeitete experimentelle Arbeitsfassung – KI-assistiert, menschliche Freigabe offen.</strong> Die Aufgaben entsprechen inhaltlich dem Original-PDF. In Aufgabe 5b wurde der offensichtliche Tippfehler „zureffen“ zu „zutreffen“ normalisiert; der Rohoutput ist getrennt erhalten. Mathematische Ausdrücke sind als natives MathML aufbereitet. Zusätzlich können lineare Schreibweisen aufgeklappt werden. Diese verwenden beispielsweise <code>sqrt(x)</code> für die Quadratwurzel, <code>root(k, x)</code> für die k-te Wurzel von x, <code>_</code> für Indizes und <code>^</code> für obere Indizes. Die linearen Schreibweisen sind gekennzeichnete Übertragungen, keine Lösungen. Keine bestätigte Barrierefreiheit oder fachliche Freigabe.</p></header>
+<nav id="toc" aria-label="Inhaltsverzeichnis"><h2>Inhaltsverzeichnis</h2><ol>
+<li><a href="#aufgabe-1">Aufgabe 1</a></li>
+<li><a href="#aufgabe-2">Aufgabe 2</a></li>
+<li><a href="#aufgabe-3">Aufgabe 3</a></li>
+<li><a href="#aufgabe-4">Aufgabe 4</a></li>
+<li><a href="#aufgabe-5">Aufgabe 5</a> – <a href="#aufgabe-5a">Teil (a)</a>, <a href="#aufgabe-5b">Teil (b)</a></li>
+<li><a href="#aufgabe-6">Aufgabe 6</a></li>
+<li><a href="#aufgabe-7">Aufgabe 7</a></li>
+</ol><p><a href="#fussnote">Fußnote des Originals</a></p></nav>
+<main id="inhalt" tabindex="-1">
+<section id="aufgabe-1" aria-labelledby="titel-1">
+<h2 id="titel-1">Aufgabe 1</h2><p class="source">Originalseite 1</p>
+<p>In einem Gremium einer Hochschule haben die Studierenden 4 Sitze. Bei der Wahl zu diesem Gremium kandidieren aus jedem der 9 Fachbereiche mindestens 4 Studierende, so dass ein Ergebnis möglich ist, bei dem alle studentischen Mitglieder aus nur einem Fachbereich kommen. Numerieren wir die Fachbereiche von 1 bis 9, können z.B. alle aus FB 6 oder alle aus FB 8 sein. Es können aber auch zwei aus FB 7, einer aus FB 3 und einer aus FB 1 sein. Wieviele verschiedene solcher Verteilungen der 4 Sitze auf die 9 Fachbereiche sind insgesamt möglich?</p>
+<p class="source"><a href="#toc">Zum Inhaltsverzeichnis</a></p>
+</section>
+<section id="aufgabe-2" aria-labelledby="titel-2">
+<h2 id="titel-2">Aufgabe 2</h2><p class="source">Originalseite 1</p>
+<p>Ein portables Gerät zur Messung von Luftschadstoffen kann mit bis zu vier Zusatzmodulen (Drucker für Meßwerteprotokoll, Positionsbestimmung über Satelliten, Datenübertragung per Funk, Statistik-Software) ausgerüstet werden, die unabhängig voneinander eingebaut werden können, d.h. beliebig miteinander kombinierbar sind<sup><a id="fn-ref-2" href="#fussnote" aria-label="Fußnote zu Aufgabe 2">*</a></sup>. Wieviele verschiedene Ausstattungsvarianten gibt es (einschließlich der Basisversion ohne Zusatzmodule)?</p>
+<p class="source"><a href="#toc">Zum Inhaltsverzeichnis</a></p>
+</section>
+<section id="aufgabe-3" aria-labelledby="titel-3">
+<h2 id="titel-3">Aufgabe 3</h2><p class="source">Originalseite 1</p>
+<p>In einer Cafeteria kann man 5 verschiedene Sorten von belegten Brötchen bekommen, von jeder Sorte sind 6 Stück vorhanden<sup><a id="fn-ref-3" href="#fussnote" aria-label="Fußnote zu Aufgabe 3">*</a></sup>. Ein Student will für eine Arbeitsgruppe, die sich auf eine Mathematikprüfung vorbereitet, 3 belegte Brötchen kaufen. Dabei ist es egal, welche Sorten er nimmt, und in welcher Reihenfolge die Brötchen eingepackt werden. Wieviele verschiedene Zusammenstellungen sind möglich?</p>
+<p class="source"><a href="#toc">Zum Inhaltsverzeichnis</a></p>
+</section>
+<section id="aufgabe-4" aria-labelledby="titel-4">
+<h2 id="titel-4">Aufgabe 4</h2><p class="source">Originalseite 1</p>
+<p>Von einer Folge sind die beiden Glieder <math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msub><mi>a</mi><mi>k</mi></msub><mo>=</mo><mn>40</mn></mrow></math> und <math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msub><mi>a</mi><mrow><mi>k</mi><mo>+</mo><mn>2</mn></mrow></msub><mo>=</mo><mn>90</mn></mrow></math> bekannt<sup><a id="fn-ref-4" href="#fussnote" aria-label="Fußnote zu Aufgabe 4">*</a></sup>. Welchen Wert müssen die Folgenglieder <math xmlns="http://www.w3.org/1998/Math/MathML"><msub><mi>a</mi><mrow><mi>k</mi><mo>+</mo><mn>1</mn></mrow></msub></math> und <math xmlns="http://www.w3.org/1998/Math/MathML"><msub><mi>a</mi><mrow><mi>k</mi><mo>+</mo><mn>3</mn></mrow></msub></math> haben, wenn es sich</p>
+<ol type="a"><li>um eine arithmetische Folge (konstanter Zuwachs),</li><li>um eine geometrische Folge (gleicher prozentualer Zuwachs) handelt?</li></ol>
+<details class="linear"><summary>Aufgabe 4 – lineare Schreibweise</summary><p><code>a_k = 40; a_(k+2) = 90; gesucht: a_(k+1), a_(k+3)</code></p></details>
+<p class="source"><a href="#toc">Zum Inhaltsverzeichnis</a></p>
+</section>
+<section id="aufgabe-5" aria-labelledby="titel-5">
+<h2 id="titel-5">Aufgabe 5</h2><p class="source">Originalseite 1</p>
+<h3 id="aufgabe-5a">Teil (a)</h3><p>Bestimmen Sie das Bildungsgesetz der unendlichen Folgen.</p>
+<p>Beispiel: Für die Folge <span class="sequence"><span class="term"><math xmlns="http://www.w3.org/1998/Math/MathML"><mfrac><mn>1</mn><mn>1</mn></mfrac></math></span>; <span class="term"><math xmlns="http://www.w3.org/1998/Math/MathML"><mfrac><mn>1</mn><mn>2</mn></mfrac></math></span>; <span class="term"><math xmlns="http://www.w3.org/1998/Math/MathML"><mfrac><mn>1</mn><mn>3</mn></mfrac></math></span>; <span class="term"><math xmlns="http://www.w3.org/1998/Math/MathML"><mfrac><mn>1</mn><mn>4</mn></mfrac></math></span>; <span class="term"><math xmlns="http://www.w3.org/1998/Math/MathML"><mfrac><mn>1</mn><mn>5</mn></mfrac></math></span>; <span class="term"><math xmlns="http://www.w3.org/1998/Math/MathML"><mfrac><mn>1</mn><mn>6</mn></mfrac></math></span>; <math xmlns="http://www.w3.org/1998/Math/MathML"><mo>…</mo></math></span> könnten Sie das in der Form <math xmlns="http://www.w3.org/1998/Math/MathML"><msubsup><mrow><mo>(</mo><mfrac><mn>1</mn><mi>n</mi></mfrac><mo>)</mo></mrow><mrow><mi>n</mi><mo>=</mo><mn>1</mn></mrow><mo>∞</mo></msubsup></math> angeben. Den Startindex (hier <math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>n</mi><mo>=</mo><mn>1</mn></mrow></math>) können Sie dabei so wählen, dass die Darstellung für Sie einfach ist.:</p>
+<details class="linear"><summary>Beispiel – lineare Schreibweise</summary><p><code>1/1; 1/2; 1/3; 1/4; 1/5; 1/6; …; Folge (1/n)_(n=1)^∞</code></p></details>
+<ol type="i" class="sequences">
+<li><span class="sequence"><span class="term"><math xmlns="http://www.w3.org/1998/Math/MathML"><mn>2</mn></math></span>; <span class="term"><math xmlns="http://www.w3.org/1998/Math/MathML"><msqrt><mn>3</mn></msqrt></math></span>; <span class="term"><math xmlns="http://www.w3.org/1998/Math/MathML"><mroot><mn>4</mn><mn>3</mn></mroot></math></span>; <span class="term"><math xmlns="http://www.w3.org/1998/Math/MathML"><mroot><mn>5</mn><mn>4</mn></mroot></math></span>; <span class="term"><math xmlns="http://www.w3.org/1998/Math/MathML"><mroot><mn>6</mn><mn>5</mn></mroot></math></span>; <math xmlns="http://www.w3.org/1998/Math/MathML"><mo>…</mo></math></span><details class="linear"><summary>Folge i – lineare Schreibweise</summary><p><code>2; sqrt(3); root(3, 4); root(4, 5); root(5, 6); …</code></p></details></li>
+<li><span class="sequence"><span class="term"><math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mo>−</mo><mn>1</mn></mrow></math></span>; <span class="term"><math xmlns="http://www.w3.org/1998/Math/MathML"><mn>2</mn></math></span>; <span class="term"><math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mo>−</mo><mn>3</mn></mrow></math></span>; <span class="term"><math xmlns="http://www.w3.org/1998/Math/MathML"><mn>4</mn></math></span>; <span class="term"><math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mo>−</mo><mn>5</mn></mrow></math></span>; <span class="term"><math xmlns="http://www.w3.org/1998/Math/MathML"><mn>6</mn></math></span>; <math xmlns="http://www.w3.org/1998/Math/MathML"><mo>…</mo></math></span><details class="linear"><summary>Folge ii – lineare Schreibweise</summary><p><code>−1; 2; −3; 4; −5; 6; …</code></p></details></li>
+<li><span class="sequence"><span class="term"><math xmlns="http://www.w3.org/1998/Math/MathML"><mn>1</mn></math></span>; <span class="term"><math xmlns="http://www.w3.org/1998/Math/MathML"><mn>3</mn></math></span>; <span class="term"><math xmlns="http://www.w3.org/1998/Math/MathML"><mn>5</mn></math></span>; <span class="term"><math xmlns="http://www.w3.org/1998/Math/MathML"><mn>7</mn></math></span>; <span class="term"><math xmlns="http://www.w3.org/1998/Math/MathML"><mn>9</mn></math></span>; <span class="term"><math xmlns="http://www.w3.org/1998/Math/MathML"><mn>11</mn></math></span>; <span class="term"><math xmlns="http://www.w3.org/1998/Math/MathML"><mn>13</mn></math></span>; <math xmlns="http://www.w3.org/1998/Math/MathML"><mo>…</mo></math></span><details class="linear"><summary>Folge iii – lineare Schreibweise</summary><p><code>1; 3; 5; 7; 9; 11; 13; …</code></p></details></li>
+<li><span class="sequence"><span class="term"><math xmlns="http://www.w3.org/1998/Math/MathML"><mn>0,2</mn></math></span>; <span class="term"><math xmlns="http://www.w3.org/1998/Math/MathML"><mn>0,04</mn></math></span>; <span class="term"><math xmlns="http://www.w3.org/1998/Math/MathML"><mn>0,008</mn></math></span>; <math xmlns="http://www.w3.org/1998/Math/MathML"><mo>…</mo></math></span><details class="linear"><summary>Folge iv – lineare Schreibweise</summary><p><code>0,2; 0,04; 0,008; …</code></p></details></li>
+<li><span class="sequence"><span class="term"><math xmlns="http://www.w3.org/1998/Math/MathML"><mfrac><mn>1</mn><mn>2</mn></mfrac></math></span>; <span class="term"><math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mo>−</mo><mfrac><mn>2</mn><mn>4</mn></mfrac></mrow></math></span>; <span class="term"><math xmlns="http://www.w3.org/1998/Math/MathML"><mfrac><mn>3</mn><mn>8</mn></mfrac></math></span>; <span class="term"><math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mo>−</mo><mfrac><mn>4</mn><mn>16</mn></mfrac></mrow></math></span>; <span class="term"><math xmlns="http://www.w3.org/1998/Math/MathML"><mfrac><mn>5</mn><mn>32</mn></mfrac></math></span>; <span class="term"><math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mo>−</mo><mfrac><mn>6</mn><mn>64</mn></mfrac></mrow></math></span>; <math xmlns="http://www.w3.org/1998/Math/MathML"><mo>…</mo></math></span><details class="linear"><summary>Folge v – lineare Schreibweise</summary><p><code>1/2; −2/4; 3/8; −4/16; 5/32; −6/64; …</code></p></details></li>
+<li><span class="sequence"><span class="term"><math xmlns="http://www.w3.org/1998/Math/MathML"><mfrac><mn>1</mn><mn>2</mn></mfrac></math></span>; <span class="term"><math xmlns="http://www.w3.org/1998/Math/MathML"><mfrac><mn>4</mn><mn>3</mn></mfrac></math></span>; <span class="term"><math xmlns="http://www.w3.org/1998/Math/MathML"><mfrac><mn>9</mn><mn>4</mn></mfrac></math></span>; <span class="term"><math xmlns="http://www.w3.org/1998/Math/MathML"><mfrac><mn>16</mn><mn>5</mn></mfrac></math></span>; <math xmlns="http://www.w3.org/1998/Math/MathML"><mo>…</mo></math></span><details class="linear"><summary>Folge vi – lineare Schreibweise</summary><p><code>1/2; 4/3; 9/4; 16/5; …</code></p></details></li>
+</ol>
+<h3 id="aufgabe-5b">Teil (b)</h3><p>Welche der in <a href="#aufgabe-5a">5a</a> betrachteten Folgen ist alternierend, (streng) monoton wachsend oder abnehmend, nach oben bzw. unten beschränkt? Prüfen Sie diese Eigenschaften anhand der ersten Folgenwerte und überlegen Sie dann, ob die Eigenschaft zutreffen kann. Sie müssen diese Eigenschaften nicht beweisen.</p><p>Bei der ersten Aufgabe können Sie hier einen Taschenrechner verwenden.</p>
+<p class="source"><a href="#toc">Zum Inhaltsverzeichnis</a></p>
+</section>
+<section id="fussnote" aria-labelledby="fussnote-titel"><h2 id="fussnote-titel">Fußnote zu Seite 1</h2><p>* Aufgabe von Prof. Metz; teilweise leicht geändert.</p><p>Zurück zu <a href="#fn-ref-2">Aufgabe 2</a>, <a href="#fn-ref-3">Aufgabe 3</a> oder <a href="#fn-ref-4">Aufgabe 4</a>.</p></section>
+<section id="aufgabe-6" aria-labelledby="titel-6">
+<h2 id="titel-6">Aufgabe 6</h2><p class="source">Originalseite 2</p>
+<p>Betrachtet wird die Folge <math xmlns="http://www.w3.org/1998/Math/MathML"><msubsup><mrow><mo>(</mo><msub><mi>a</mi><mi>n</mi></msub><mo>)</mo></mrow><mrow><mi>n</mi><mo>=</mo><mn>1</mn></mrow><mo>∞</mo></msubsup></math> mit <math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msub><mi>a</mi><mi>n</mi></msub><mo>=</mo><mfrac><mrow><mn>8</mn><mi>n</mi><mo>−</mo><mn>5</mn></mrow><mrow><mn>2</mn><mi>n</mi></mrow></mfrac></mrow></math> für <math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>n</mi><mo>∈</mo><mi>ℕ</mi><mo>∖</mo><mo>{</mo><mn>0</mn><mo>}</mo></mrow></math>.</p>
+<p>Bei dieser Aufgabe können Sie einen Taschenrechner verwenden.</p>
+<ol type="a"><li>Bestimmen Sie die ersten 5 Glieder der Folge</li><li>Skizzieren Sie die Punkte <math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mo>(</mo><mrow><mi>n</mi><mo>|</mo><msub><mi>a</mi><mi>n</mi></msub></mrow><mo>)</mo></mrow></math> in einem Koordinatensystem.</li><li>Gegen welchen Grenzwert <math xmlns="http://www.w3.org/1998/Math/MathML"><mi>g</mi></math> geht die Folge:<br>probieren Sie dafür auch größere <math xmlns="http://www.w3.org/1998/Math/MathML"><mi>n</mi></math> aus und/oder versuchen Sie den Beweis über das <math xmlns="http://www.w3.org/1998/Math/MathML"><mi>ϵ</mi></math>-Kriterium.</li></ol>
+<details class="linear"><summary>Aufgabe 6 – lineare Schreibweise</summary><p><code>(a_n)_(n=1)^∞; a_n = (8n − 5)/(2n); n ∈ ℕ ∖ {0}; Punkte (n | a_n); Grenzwert g; ϵ-Kriterium</code></p></details>
+<p class="source"><a href="#toc">Zum Inhaltsverzeichnis</a></p>
+</section>
+<section id="aufgabe-7" aria-labelledby="titel-7">
+<h2 id="titel-7">Aufgabe 7</h2><p class="source">Originalseite 2</p>
+<p>Betrachtet wird die rekursiv gegebene Folge:</p>
+<p><math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msub><mi>a</mi><mn>0</mn></msub><mo>=</mo><mn>4</mn></mrow></math><br>
+<math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msub><mi>a</mi><mrow><mi>n</mi><mo>+</mo><mn>1</mn></mrow></msub><mo>=</mo><mrow><mn>2</mn><mo>·</mo><msub><mi>a</mi><mi>n</mi></msub><mo>+</mo><mn>3</mn></mrow></mrow></math> für <math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>n</mi><mo>∈</mo><mi>ℕ</mi></mrow></math>.</p>
+<ol type="a"><li>Geben Sie die ersten 6 Folgenglieder an.</li><li>(evtl. knifflig) Stellen Sie die Folge als explizite Folge dar.</li></ol>
+<details class="linear"><summary>Aufgabe 7 – lineare Schreibweise</summary><p><code>a_0 = 4; a_(n+1) = 2 · a_n + 3; n ∈ ℕ</code></p></details>
+<p class="source"><a href="#toc">Zum Inhaltsverzeichnis</a></p>
+</section>
+</main>
+<footer><p>Quelle: Uebungsblatt11.pdf, Übung Diskrete Mathematik, Blatt 11, „Kombinatorik, Folgen“, zwei Seiten. EXP-002, A-naher Entwicklungslauf, Math run01, 15.12.2026; separate Korrekturfassung nach KI-Review vom selben Tag. Keine externen Ressourcen erforderlich.</p></footer>
+</body>
+</html>

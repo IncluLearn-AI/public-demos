@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="de">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Grundlagen der Informatik – Übungsaufgaben 4</title>
+<style>
+*{box-sizing:border-box}body{margin:0 auto;padding:1rem;max-width:65rem;font:1.125rem/1.6 system-ui,sans-serif;color:#142532;background:#fff}
+h1,h2,h3,h4{line-height:1.3;overflow-wrap:anywhere}a{color:#124e86;text-underline-offset:.15em}a:focus-visible,[tabindex]:focus-visible{outline:3px solid #963b00;outline-offset:3px}
+nav,.note{background:#edf3f7;padding:.7rem 1rem}.note{border-left:4px solid #52616b}
+section{margin-block:2rem}.automaton{border-top:1px solid #72818b;margin-block:1.5rem;padding-top:.4rem}
+table{width:100%;border-collapse:collapse;table-layout:fixed;margin:1rem 0}caption{text-align:left;font-weight:bold;margin-bottom:.4rem}
+th,td{border:1px solid #72818b;padding:.4rem;text-align:left;overflow-wrap:anywhere}thead{background:#edf3f7}
+dt{font-weight:bold}dd{margin-inline-start:1rem;margin-bottom:.3rem}
+code{font:1em/1.5 ui-monospace,Consolas,monospace;white-space:pre-wrap;overflow-wrap:anywhere}
+.source{font-size:.92em;color:#364f5d}footer{border-top:1px solid #72818b;padding-top:1rem}
+</style></head>
+<body><a href="#inhalt">Zum Hauptinhalt springen</a>
+<header><p>Prof. Dr. Gogol-Döring</p><p>Grundlagen der Informatik</p><h1>Übungsaufgaben 4</h1><p>Abgabefrist: 05.12.2022</p>
+<p class="note"><strong>Experimentelle Arbeitsfassung – KI-assistiert, ungeprüft.</strong> Die handgezeichneten Automaten wurden als Zustandsangaben und Übergangstabellen übertragen. Keine Lösungen ergänzt. Keine bestätigte Barrierefreiheit oder fachliche Freigabe.</p></header>
+<nav id="toc" aria-label="Inhaltsverzeichnis"><h2>Inhaltsverzeichnis</h2><ul>
+<li><a href="#legende">Leseschlüssel für die Automaten</a></li>
+<li><a href="#aufgabe-1">Aufgabe 1: Sprachen von Automaten</a><ul><li><a href="#a1-1">Automat 1</a></li><li><a href="#a1-2">Automat 2</a></li><li><a href="#a1-3">Automat 3</a></li><li><a href="#a1-4">Automat 4</a></li></ul></li>
+<li><a href="#aufgabe-2">Aufgabe 2: NEA in DEA verwandeln</a></li>
+<li><a href="#aufgabe-3">Aufgabe 3: Reguläre Ausdrücke</a><ul><li><a href="#aufgabe-3-1">Teil 1</a></li><li><a href="#aufgabe-3-2">Teil 2</a></li></ul></li></ul></nav>
+<main id="inhalt" tabindex="-1">
+<section id="legende"><h2>Leseschlüssel für die Automaten</h2><p class="source">Ergänzung zur Aufbereitung, nicht zusätzlicher Aufgabeninhalt.</p>
+<p>Ein Pfeil von außerhalb auf einen Zustand markiert den Startzustand. Ein Doppelkreis markiert einen Endzustand (akzeptierenden Zustand). Jede Tabellenzeile gibt einen gerichteten Pfeil vom Ausgangszustand über die Beschriftung zum Zielzustand wieder. Gleiche Ausgangs- und Zielnummern bedeuten eine Schleife. Mehrere Pfeile mit gleicher Beschriftung bleiben getrennte Zeilen.</p>
+<p>Σ (Sigma) als Kantenbeschriftung steht für einen beliebigen Buchstaben aus dem angegebenen Alphabet. ε (Epsilon) kennzeichnet einen Übergang ohne Verbrauch eines Eingabezeichens. O ist der Großbuchstabe O, nicht die Ziffer Null. Im Original sind die Pfeile zusätzlich farbig, die Beschriftung bleibt in der Tabelle als Text erhalten. Die räumliche Anordnung der Kreise ist nicht als zusätzliche Übergangsrelation zu verstehen.</p></section>
+<section id="aufgabe-1"><h2>Aufgabe 1: Sprachen von Automaten</h2><p>[2+2+2+2 Punkte] · Originalseite 1.</p>
+<p>Sei <math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>Σ</mi><mo>=</mo><mo>{</mo><mi>A</mi><mo>,</mo><mi>B</mi><mo>,</mo><mi>C</mi><mo>}</mo></mrow></math> ein Alphabet mit genau drei Buchstaben. Die folgenden endlichen Automaten verarbeiten Strings mit Buchstaben aus diesem Alphabet Σ. Definieren Sie zu jedem Automaten die Sprache, die der Automat akzeptiert. Verwenden Sie dafür Ausdrücke der Form <math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>L</mi><mo>=</mo><mo>{</mo><mi>w</mi><mo>∈</mo><msup><mi>Σ</mi><mo>*</mo></msup><mo>|</mo><mo>…</mo><mo>}</mo></mrow></math>.</p>
+<p>Lineare Schreibweise der vorgegebenen Ausdrucksform: <code>L = {w ∈ Σ* | … }</code>.</p>
+<div class="automaton" id="a1-1"><h3>Aufgabe 1, Automat 1</h3>
+<p class="source">Originalseite 1.</p>
+<dl><dt>Zustände</dt><dd>0, 1, 2, 3</dd><dt>Startzustand</dt><dd>0</dd><dt>Endzustand (akzeptierend)</dt><dd>0</dd></dl>
+<table><caption>Aufgabe 1, Automat 1 – eingezeichnete Übergänge</caption><thead><tr><th scope="col">Von Zustand</th><th scope="col">Beschriftung</th><th scope="col">Nach Zustand</th></tr></thead><tbody>
+<tr><td>0</td><td>A</td><td>1</td></tr>
+<tr><td>0</td><td>B</td><td>2</td></tr>
+<tr><td>0</td><td>C</td><td>3</td></tr>
+<tr><td>1</td><td>A</td><td>0</td></tr>
+<tr><td>2</td><td>B</td><td>0</td></tr>
+<tr><td>3</td><td>C</td><td>0</td></tr>
+</tbody></table>
+<p class="source">Die Tabelle enthält nur die im Diagramm eingezeichneten Pfeile. Nicht aufgeführte Übergänge sind in der Vorlage nicht eingezeichnet.</p></div>
+<div class="automaton" id="a1-2"><h3>Aufgabe 1, Automat 2</h3>
+<p class="source">Originalseite 1.</p>
+<dl><dt>Zustände</dt><dd>0, 1, 2, 3</dd><dt>Startzustand</dt><dd>0</dd><dt>Endzustand (akzeptierend)</dt><dd>3</dd></dl>
+<table><caption>Aufgabe 1, Automat 2 – eingezeichnete Übergänge</caption><thead><tr><th scope="col">Von Zustand</th><th scope="col">Beschriftung</th><th scope="col">Nach Zustand</th></tr></thead><tbody>
+<tr><td>0</td><td>Σ</td><td>0</td></tr>
+<tr><td>0</td><td>A</td><td>1</td></tr>
+<tr><td>1</td><td>B</td><td>2</td></tr>
+<tr><td>2</td><td>C</td><td>3</td></tr>
+</tbody></table>
+<p class="source">Die Tabelle enthält nur die im Diagramm eingezeichneten Pfeile. Nicht aufgeführte Übergänge sind in der Vorlage nicht eingezeichnet.</p></div>
+<div class="automaton" id="a1-3"><h3>Aufgabe 1, Automat 3</h3>
+<p class="source">Originalseite 1.</p>
+<dl><dt>Zustände</dt><dd>0, 1, 2</dd><dt>Startzustand</dt><dd>0</dd><dt>Endzustand (akzeptierend)</dt><dd>2</dd></dl>
+<table><caption>Aufgabe 1, Automat 3 – eingezeichnete Übergänge</caption><thead><tr><th scope="col">Von Zustand</th><th scope="col">Beschriftung</th><th scope="col">Nach Zustand</th></tr></thead><tbody>
+<tr><td>0</td><td>A</td><td>1</td></tr>
+<tr><td>0</td><td>A</td><td>2</td></tr>
+<tr><td>1</td><td>Σ</td><td>1</td></tr>
+<tr><td>1</td><td>A</td><td>2</td></tr>
+</tbody></table>
+<p class="source">Die Tabelle enthält nur die im Diagramm eingezeichneten Pfeile. Nicht aufgeführte Übergänge sind in der Vorlage nicht eingezeichnet.</p></div>
+<div class="automaton" id="a1-4"><h3>Aufgabe 1, Automat 4</h3>
+<p class="source">Originalseite 1.</p>
+<dl><dt>Zustände</dt><dd>0, 1, 2</dd><dt>Startzustand</dt><dd>0</dd><dt>Endzustand (akzeptierend)</dt><dd>2</dd></dl>
+<table><caption>Aufgabe 1, Automat 4 – eingezeichnete Übergänge</caption><thead><tr><th scope="col">Von Zustand</th><th scope="col">Beschriftung</th><th scope="col">Nach Zustand</th></tr></thead><tbody>
+<tr><td>0</td><td>A</td><td>0</td></tr>
+<tr><td>0</td><td>ε</td><td>1</td></tr>
+<tr><td>1</td><td>B</td><td>1</td></tr>
+<tr><td>1</td><td>ε</td><td>2</td></tr>
+<tr><td>2</td><td>C</td><td>2</td></tr>
+</tbody></table>
+<p class="source">Die Tabelle enthält nur die im Diagramm eingezeichneten Pfeile. Nicht aufgeführte Übergänge sind in der Vorlage nicht eingezeichnet.</p></div>
+<p><a href="#toc">Zum Inhaltsverzeichnis</a></p></section>
+<section id="aufgabe-2"><h2>Aufgabe 2: NEA in DEA verwandeln</h2><p>[8 Punkte] · Originalseite 1.</p>
+<p>Zeichnen Sie einen Deterministischen Endlichen Automaten (DEA), der dieselbe Sprache akzeptiert, wie folgender Nichtdeterministische Endliche Automat (NEA):</p>
+<div class="automaton" id="a2-nea"><h3>Aufgabe 2, vorgegebener NEA</h3>
+<p class="source">Originalseite 1.</p>
+<dl><dt>Zustände</dt><dd>0, 1, 2</dd><dt>Startzustand</dt><dd>0</dd><dt>Endzustand (akzeptierend)</dt><dd>2</dd></dl>
+<table><caption>Aufgabe 2, vorgegebener NEA – eingezeichnete Übergänge</caption><thead><tr><th scope="col">Von Zustand</th><th scope="col">Beschriftung</th><th scope="col">Nach Zustand</th></tr></thead><tbody>
+<tr><td>0</td><td>A</td><td>0</td></tr>
+<tr><td>0</td><td>A</td><td>1</td></tr>
+<tr><td>0</td><td>O</td><td>2</td></tr>
+<tr><td>1</td><td>A</td><td>0</td></tr>
+<tr><td>1</td><td>O</td><td>1</td></tr>
+<tr><td>1</td><td>O</td><td>2</td></tr>
+<tr><td>2</td><td>O</td><td>0</td></tr>
+<tr><td>2</td><td>A</td><td>1</td></tr>
+</tbody></table>
+<p class="source">Die Tabelle enthält nur die im Diagramm eingezeichneten Pfeile. Nicht aufgeführte Übergänge sind in der Vorlage nicht eingezeichnet.</p></div>
+<p>Ihr DEA darf nicht mehr als <math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msup><mn>2</mn><mn>3</mn></msup><mo>=</mo><mn>8</mn></mrow></math> Zustände haben.</p><p><a href="#toc">Zum Inhaltsverzeichnis</a></p></section>
+<section id="aufgabe-3"><h2>Aufgabe 3: Reguläre Ausdrücke</h2><p>[4+4 Punkte]</p>
+<p>Sei <math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>Σ</mi><mo>=</mo><mo>{</mo><mi>A</mi><mo>,</mo><mi>O</mi><mo>}</mo></mrow></math> ein Alphabet mit genau zwei Buchstaben. Alle in dieser Aufgabe behandelten Automaten und Sprachen basieren auf diesem Alphabet.</p>
+<h3 id="aufgabe-3-1">Teil 1</h3><p class="source">Originalseite 1.</p>
+<p>Zeichnen Sie einen ε-NEA, der genau die Sprache akzeptiert, die durch den regulären Ausdruck</p>
+<p><code>(OO(A|AO*)|OA*O)*</code></p>
+<p>beschrieben wird. Lassen Sie dabei alle unnötigen ε-Übergänge weg.</p>
+<h3 id="aufgabe-3-2">Teil 2</h3><p class="source">Originalseite 2.</p>
+<p>Geben Sie einen regulären Ausdruck an, der die Sprache beschreibt, die von folgendem endlichen Automaten akzeptiert wird:</p>
+<div class="automaton" id="a3-2"><h4>Aufgabe 3, Teil 2, vorgegebener Automat</h4>
+<p class="source">Originalseite 2.</p>
+<dl><dt>Zustände</dt><dd>0, 1, 2, 3</dd><dt>Startzustand</dt><dd>0</dd><dt>Endzustand (akzeptierend)</dt><dd>3</dd></dl>
+<table><caption>Aufgabe 3, Teil 2, vorgegebener Automat – eingezeichnete Übergänge</caption><thead><tr><th scope="col">Von Zustand</th><th scope="col">Beschriftung</th><th scope="col">Nach Zustand</th></tr></thead><tbody>
+<tr><td>0</td><td>A</td><td>1</td></tr>
+<tr><td>0</td><td>O</td><td>2</td></tr>
+<tr><td>1</td><td>A</td><td>2</td></tr>
+<tr><td>1</td><td>A</td><td>3</td></tr>
+<tr><td>2</td><td>O</td><td>2</td></tr>
+<tr><td>2</td><td>A</td><td>2</td></tr>
+<tr><td>2</td><td>ε</td><td>3</td></tr>
+<tr><td>3</td><td>O</td><td>3</td></tr>
+<tr><td>3</td><td>ε</td><td>0</td></tr>
+</tbody></table>
+<p class="source">Die Tabelle enthält nur die im Diagramm eingezeichneten Pfeile. Nicht aufgeführte Übergänge sind in der Vorlage nicht eingezeichnet.</p></div>
+<p><a href="#toc">Zum Inhaltsverzeichnis</a></p></section></main>
+<footer><p>Quelle: GdI_Uebung_04.pdf, Prof. Dr. Gogol-Döring, Grundlagen der Informatik, Übungsaufgaben 4, zwei Seiten. EXP-003, A-naher Entwicklungslauf, Automata run01, 15.12.2026. Keine externen Ressourcen erforderlich.</p></footer></body></html>
